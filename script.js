@@ -3,7 +3,7 @@
    Connects to the local FastAPI backend at http://127.0.0.1:8000/predict
    ========================================================================== */
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://mental-health-score-lean.onrender.com";
 const PREDICT_ENDPOINT = `${API_BASE_URL}/predict`;
 
 /* ---------------------------------------------------------------------- */
@@ -414,3 +414,4 @@ function escapeHtml(str) {
   div.textContent = str;
   return div.innerHTML;
 }
+
