@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindAI — Mental Health Prediction</title>
+    <meta
+      name="description"
+      content="AI-powered mental health score prediction based on lifestyle and social media habits."
+    />
+
+    <!-- Fonts: Space Grotesk (display/data) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide icons -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/lucide-static/0.263.1/lucide.min.js"
+      defer
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ================= BACKGROUND ================= -->
+    <div class="bg-field" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <!-- ================= NAV ================= -->
+    <header class="nav" id="top">
+      <div class="nav-inner">
+        <a class="nav-logo" href="#top">
+          <span class="nav-logo-mark">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 22 22"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="11" cy="11" r="3" fill="currentColor" />
+              <circle cx="4" cy="5" r="1.6" fill="currentColor" opacity="0.6" />
+              <circle
+                cx="18"
+                cy="5"
+                r="1.6"
+                fill="currentColor"
+                opacity="0.6"
+              />
+              <circle
+                cx="4"
+                cy="17"
+                r="1.6"
+                fill="currentColor"
+                opacity="0.6"
+              />
+              <circle
+                cx="18"
+                cy="17"
+                r="1.6"
+                fill="currentColor"
+                opacity="0.6"
+              />
+              <path
+                d="M11 11 L4 5 M11 11 L18 5 M11 11 L4 17 M11 11 L18 17"
+                stroke="currentColor"
+                stroke-width="1"
+                opacity="0.5"
+              />
+            </svg>
+          </span>
+          MindAI
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#top">Home</a>
+          <a href="#predict">Prediction</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="nav-status" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text">Checking model…</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="badge"
+              ><i data-lucide="sparkles"></i> AI Powered • Machine
+              Learning</span
+            >
+            <h1 class="hero-title">
+              Mental Health<br /><span class="hero-title-accent"
+                >AI Predictor</span
+              >
+            </h1>
+            <p class="hero-subtitle">
+              Understand how lifestyle, social media usage, sleep, study habits
+              and stress may influence your mental health score.
+            </p>
+            <div class="hero-actions">
+              <a href="#predict" class="btn btn-primary">
+                Start Assessment <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="#about" class="btn btn-ghost">How it works</a>
+            </div>
+            <dl class="hero-stats">
+              <div>
+                <dt>12</dt>
+                <dd>input signals</dd>
+              </div>
+              <div>
+                <dt>&lt;1s</dt>
+                <dd>inference time</dd>
+              </div>
+              <div>
+                <dt>0–10</dt>
+                <dd>score range</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit-field">
+              <div class="orbit-core">
+                <div class="orbit-core-inner"></div>
+              </div>
+              <svg class="orbit-lines" viewBox="0 0 400 400">
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="120"
+                  class="orbit-ring orbit-ring-1"
+                />
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="160"
+                  class="orbit-ring orbit-ring-2"
+                />
+                <line x1="200" y1="200" x2="320" y2="130" class="neural-line" />
+                <line x1="200" y1="200" x2="90" y2="110" class="neural-line" />
+                <line x1="200" y1="200" x2="330" y2="280" class="neural-line" />
+                <line x1="200" y1="200" x2="80" y2="300" class="neural-line" />
+                <line x1="200" y1="200" x2="200" y2="50" class="neural-line" />
+                <line x1="200" y1="200" x2="200" y2="360" class="neural-line" />
+              </svg>
+              <div class="orbit-node node-1"><i data-lucide="moon"></i></div>
+              <div class="orbit-node node-2">
+                <i data-lucide="smartphone"></i>
+              </div>
+              <div class="orbit-node node-3">
+                <i data-lucide="activity"></i>
+              </div>
+              <div class="orbit-node node-4">
+                <i data-lucide="book-open"></i>
+              </div>
+              <div class="orbit-node node-5"><i data-lucide="gauge"></i></div>
+              <div class="orbit-node node-6">
+                <i data-lucide="brain-circuit"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PREDICTION FORM ================= -->
+      <section class="predict-section" id="predict">
+        <div class="section-heading">
+          <h2>Enter Your Information</h2>
+          <p>
+            Provide your lifestyle and social media usage details to generate an
+            AI prediction.
+          </p>
+        </div>
+
+        <div class="predict-layout">
+          <form class="glass-card form-card" id="predict-form" novalidate>
+            <!-- Personal Information -->
+            <fieldset class="form-section">
+              <legend><i data-lucide="user"></i> Personal Information</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="age">Age <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i data-lucide="calendar" class="field-icon"></i>
+                    <input
+                      type="number"
+                      id="age"
+                      name="age"
+                      min="10"
+                      max="120"
+                      step="1"
+                      placeholder="e.g. 21"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint">Between 10 and 120</span>
+                  <span class="field-error" id="err-age"></span>
+                </div>
+
+                <div class="field">
+                  <label for="gender">Gender <span class="req">*</span></label>
+                  <div class="input-wrap">
+                    <i data-lucide="users" class="field-icon"></i>
+                    <select id="gender" name="Gender" required>
+                      <option value="" disabled selected>Select gender</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                    </select>
+                  </div>
+                  <span class="field-error" id="err-gender"></span>
+                </div>
+
+                <div class="field">
+                  <label for="country"
+                    >Country <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="globe" class="field-icon"></i>
+                    <input
+                      type="text"
+                      id="country"
+                      name="Country"
+                      list="country-list"
+                      placeholder="e.g. India"
+                      autocomplete="off"
+                      required
+                    />
+                    <datalist id="country-list">
+                      <option value="India"></option>
+                      <option value="USA"></option>
+                      <option value="Canada"></option>
+                      <option value="Australia"></option>
+                      <option value="UK"></option>
+                      <option value="Germany"></option>
+                      <option value="Mexico"></option>
+                      <option value="Turkey"></option>
+                      <option value="France"></option>
+                      <option value="Other"></option>
+                    </datalist>
+                  </div>
+                  <span class="field-hint">Type any country name</span>
+                  <span class="field-error" id="err-country"></span>
+                </div>
+
+                <div class="field">
+                  <label for="academic-level"
+                    >Academic Level <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="graduation-cap" class="field-icon"></i>
+                    <select id="academic-level" name="Academic_Level" required>
+                      <option value="" disabled selected>Select level</option>
+                      <option value="High School">High School</option>
+                      <option value="Undergraduate">Undergraduate</option>
+                      <option value="Graduate">Graduate</option>
+                    </select>
+                  </div>
+                  <span class="field-error" id="err-academic-level"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Social Media Information -->
+            <fieldset class="form-section">
+              <legend>
+                <i data-lucide="share-2"></i> Social Media Information
+              </legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="platform"
+                    >Most Used Platform <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="layout-grid" class="field-icon"></i>
+                    <select id="platform" name="Most_Used_Platform" required>
+                      <option value="" disabled selected>
+                        Select platform
+                      </option>
+                      <option value="Facebook">Facebook</option>
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Instagram">Instagram</option>
+                      <option value="Snapchat">Snapchat</option>
+                      <option value="Twitter">Twitter</option>
+                      <option value="YouTube">YouTube</option>
+                      <option value="TikTok">TikTok</option>
+                      <option value="LINE">LINE</option>
+                      <option value="KakaoTalk">KakaoTalk</option>
+                      <option value="VKontakte">VKontakte</option>
+                      <option value="WhatsApp">WhatsApp</option>
+                      <option value="WeChat">WeChat</option>
+                    </select>
+                  </div>
+                  <span class="field-error" id="err-platform"></span>
+                </div>
+
+                <div class="field">
+                  <label for="purpose"
+                    >Purpose of Use <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="target" class="field-icon"></i>
+                    <select id="purpose" name="Purpose_Of_Use" required>
+                      <option value="" disabled selected>Select purpose</option>
+                      <option value="Networking">Networking</option>
+                      <option value="Education">Education</option>
+                      <option value="Entertainment">Entertainment</option>
+                      <option value="News">News</option>
+                    </select>
+                  </div>
+                  <span class="field-error" id="err-purpose"></span>
+                </div>
+
+                <div class="field field-wide">
+                  <label for="daily-usage"
+                    >Average Daily Usage <span class="req">*</span></label
+                  >
+                  <div class="range-row">
+                    <input
+                      type="range"
+                      id="daily-usage"
+                      name="Avg_Daily_Usage_Hours"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="4.5"
+                    />
+                    <output
+                      class="range-value"
+                      id="daily-usage-value"
+                      for="daily-usage"
+                      >4.5 hrs/day</output
+                    >
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="unlocks"
+                    >Daily Unlocks <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="unlock" class="field-icon"></i>
+                    <input
+                      type="number"
+                      id="unlocks"
+                      name="Daily_Unlocks"
+                      min="0"
+                      step="1"
+                      placeholder="e.g. 80"
+                      required
+                    />
+                  </div>
+                  <span class="field-hint"
+                    >Times you unlock your phone per day</span
+                  >
+                  <span class="field-error" id="err-unlocks"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Lifestyle Information -->
+            <fieldset class="form-section">
+              <legend>
+                <i data-lucide="heart-pulse"></i> Lifestyle Information
+              </legend>
+              <div class="field-grid">
+                <div class="field field-wide">
+                  <label for="study-hours"
+                    >Study Hours <span class="req">*</span></label
+                  >
+                  <div class="range-row">
+                    <input
+                      type="range"
+                      id="study-hours"
+                      name="Study_Hours"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="5"
+                    />
+                    <output
+                      class="range-value"
+                      id="study-hours-value"
+                      for="study-hours"
+                      >5.0 hrs</output
+                    >
+                  </div>
+                </div>
+
+                <div class="field field-wide">
+                  <label for="activity-hours"
+                    >Physical Activity Hours <span class="req">*</span></label
+                  >
+                  <div class="range-row">
+                    <input
+                      type="range"
+                      id="activity-hours"
+                      name="Physical_Activity_Hours"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="1"
+                    />
+                    <output
+                      class="range-value"
+                      id="activity-hours-value"
+                      for="activity-hours"
+                      >1.0 hrs</output
+                    >
+                  </div>
+                </div>
+
+                <div class="field field-wide">
+                  <label for="sleep-hours"
+                    >Sleep Hours Per Night <span class="req">*</span></label
+                  >
+                  <div class="range-row">
+                    <input
+                      type="range"
+                      id="sleep-hours"
+                      name="Sleep_Hours_Per_Night"
+                      min="0"
+                      max="24"
+                      step="0.5"
+                      value="7"
+                    />
+                    <output
+                      class="range-value"
+                      id="sleep-hours-value"
+                      for="sleep-hours"
+                      >7.0 hrs</output
+                    >
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="stress"
+                    >Stress Level <span class="req">*</span></label
+                  >
+                  <div class="input-wrap">
+                    <i data-lucide="zap" class="field-icon"></i>
+                    <select id="stress" name="Stress_Level" required>
+                      <option value="" disabled selected>
+                        Select stress level
+                      </option>
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                      <option value="Very High">Very High</option>
+                    </select>
+                  </div>
+                  <span class="field-error" id="err-stress"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-predict" id="predict-btn">
+              <span class="btn-predict-label">
+                <i data-lucide="brain-circuit"></i> Predict Mental Health Score
+              </span>
+              <span class="btn-predict-loading" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                Analyzing Your Data<span class="loading-dots"
+                  ><span>.</span><span>.</span><span>.</span></span
+                >
+              </span>
+            </button>
+
+            <p class="form-note">
+              <i data-lucide="shield-check"></i> Your data is sent directly to
+              your local model and is not stored.
+            </p>
+          </form>
+
+          <!-- ================= RESULT CARD ================= -->
+          <aside
+            class="glass-card result-card"
+            id="result-card"
+            aria-live="polite"
+          >
+            <div class="result-placeholder" id="result-placeholder">
+              <div class="placeholder-ring" aria-hidden="true"></div>
+              <p>
+                Your predicted mental health score will appear here once you
+                submit the form.
+              </p>
+            </div>
+
+            <div class="result-content" id="result-content" hidden>
+              <p class="result-eyebrow">Your Predicted Mental Health Score</p>
+
+              <div class="ring-wrap">
+                <svg
+                  class="score-ring"
+                  viewBox="0 0 220 220"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient
+                      id="ringGradient"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stop-color="#7c6cf6"></stop>
+                      <stop offset="100%" stop-color="#38dfd0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="110" cy="110" r="95"></circle>
+                  <circle
+                    class="ring-progress"
+                    id="ring-progress"
+                    cx="110"
+                    cy="110"
+                    r="95"
+                  ></circle>
+                </svg>
+                <div class="ring-center">
+                  <span class="score-number" id="score-number">0.0</span>
+                  <span class="score-max">/ 10</span>
+                </div>
+              </div>
+
+              <div class="result-tier" id="result-tier">
+                <span class="tier-badge" id="tier-badge">—</span>
+                <p id="tier-description"></p>
+              </div>
+
+              <p class="result-disclaimer">
+                <i data-lucide="info"></i>
+                This prediction is for educational/informational purposes only
+                and is not a medical diagnosis.
+              </p>
+
+              <button
+                type="button"
+                class="btn btn-ghost btn-reset"
+                id="reset-btn"
+              >
+                <i data-lucide="rotate-ccw"></i> Run another prediction
+              </button>
+            </div>
+
+            <div class="result-error" id="result-error" hidden>
+              <i data-lucide="alert-triangle"></i>
+              <p id="result-error-message"></p>
+              <button type="button" class="btn btn-ghost" id="error-retry-btn">
+                Try Again
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section class="about-section" id="about">
+        <div class="section-heading">
+          <h2>How It Works</h2>
+          <p>
+            A trained machine learning model turns everyday habits into a
+            single, interpretable score.
+          </p>
+        </div>
+
+        <div class="about-cards">
+          <div class="glass-card about-card">
+            <span class="about-index">01</span>
+            <i data-lucide="clipboard-list" class="about-icon"></i>
+            <h3>Enter Data</h3>
+            <p>
+              Provide information about your lifestyle and social media usage.
+            </p>
+          </div>
+          <div class="glass-card about-card">
+            <span class="about-index">02</span>
+            <i data-lucide="cpu" class="about-icon"></i>
+            <h3>AI Analysis</h3>
+            <p>
+              Your information is processed by a trained machine learning model.
+            </p>
+          </div>
+          <div class="glass-card about-card">
+            <span class="about-index">03</span>
+            <i data-lucide="line-chart" class="about-icon"></i>
+            <h3>Get Prediction</h3>
+            <p>The model returns your predicted mental health score.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-brand">MindAI — Mental Health Prediction</p>
+      <p class="footer-tags">Machine Learning • FastAPI • Python</p>
+    </footer>
+
+    <!-- Toast notifications -->
+    <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
