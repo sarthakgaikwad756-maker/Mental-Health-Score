@@ -37,6 +37,8 @@ From our data:
 - Scikit-learn
 - Joblib
 - FastAPI
+- HTML/CSS
+- Javascript
 
 ## Project Steps
 
